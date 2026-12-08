@@ -25,6 +25,7 @@
     s = String(s == null ? '' : s);
     s = s.replace(/[٠-٩۰-۹]/g, function (c) { return AR[c] || c; });
     s = s.replace(/[−–—]/g, '-');
+    s = s.replace(/±/g, '');   /* keys are shown with ±; accept them typed */
     s = s.replace(/[×∗·]/g, '*');
     s = s.replace(/[iI]/g, 'ت');
     s = s.replace(/[٬\s]/g, '');
