@@ -545,4 +545,56 @@ x-n{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric
 .bx-items li{font-size:.95rem;line-height:1.9;color:var(--fg)}
 
 .mth{unicode-bidi:isolate;direction:ltr}
+.bx-note{margin:8px 0 0;font-size:.9rem;line-height:1.9;color:var(--muted,#8b93a7);border-inline-start:2px solid var(--line-2);padding-inline-start:10px}
 .bx-items li .bx-lbl{display:inline-block;min-width:1.5em;margin-inline-end:.45em;color:var(--muted,#8b93a7);font-weight:600}
+
+/* ---------- phone safety (390px) ---------- */
+/* math containers may shrink and scroll inside themselves, never push the page */
+.eq{min-width:0;max-width:100%}
+.step{grid-template-columns:minmax(0,1fr) auto}
+.step .eq,.answer-row .eq,.q-body .eq,.example-body>.eq,.err-card .body .eq{
+  max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+}
+/* a run that is all Arabic letters and a relation keeps the Arabic flow (book prints it RTL) */
+.mth.rtl{direction:rtl}
+/* a long unbreakable math line scrolls in its own box instead of the page */
+.example-q,.q-prompt,.err-card .body{max-width:100%}
+/* book-exercise answers: a very long printed line scrolls inside its own card,
+   at every width, instead of stretching the page when the answer is revealed */
+.bookex,.bookex>li{max-width:100%;min-width:0}
+.bx-a,.bx-a>div{max-width:100%;min-width:0}
+.bx-a>div{overflow-x:auto;overflow-y:hidden}
+.filters{max-width:100%}
+.filters select,.filters input{max-width:100%;min-width:0}
+.filters select{text-overflow:ellipsis}
+
+@media (max-width:720px){
+  /* header nav stays reachable on phones: one scrollable row, same on every page */
+  .top-in{gap:12px}
+  .top nav{
+    display:flex;gap:14px;flex:1 1 auto;min-width:0;margin-inline-start:0;
+    font-size:.78rem;white-space:nowrap;overflow-x:auto;overflow-y:hidden;
+    scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;
+  }
+  .top nav::-webkit-scrollbar{display:none}
+  .top nav a{flex:0 0 auto}
+  .top .chip{display:none}
+  /* filter selects stack full width so the row fits */
+  .filters{gap:8px}
+  .filters select,.filters input{flex:1 1 100%;width:100%}
+  /* step rows: single column, shrinkable, scrollable math */
+  .step{grid-template-columns:minmax(0,1fr)}
+  .step .eq{min-width:0;max-width:100%}
+  .panel,.example-body,.q,.err-card .body{max-width:100%;min-width:0}
+  /* book-exercise answers: wrap at the spaces between atoms, scroll only if a single line cannot fit */
+  .eq,.eq .m,.eq .mth{white-space:normal}
+  .eq bdi{white-space:nowrap}
+  .bookex .eq,.bx-a .eq{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+  .bookex>li,.bx-a>div{min-width:0}
+  /* lesson sub bar: wrap to a second line instead of scrolling the progress counter out of view */
+  .sub-in{flex-wrap:wrap;gap:6px 10px}
+  .crumb{min-width:0}
+  /* figure caption: label + page ref on one line, the sentence on its own full-width line */
+  figcaption{flex-wrap:wrap;row-gap:4px}
+  figcaption>span:not(.mono){flex:1 1 100%;order:1}
+}
