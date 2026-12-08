@@ -25,7 +25,8 @@
       }).join('');
       return '<div class="q" data-mode="mcq" data-q="bk'+i+'">' + body + '<div class="opts">' + o + '</div></div>';
     }
-    return '<div class="q" data-answer="' + r.a + '"' + (r.k === 'pm' ? ' data-pm="1"' : '') + ' data-q="bk'+i+'">' +
+    return '<div class="q" data-answer="' + r.a + '"' + (r.k === 'pm' ? ' data-pm="1"' : '') +
+      ' data-q="' + (r.i || ('bk' + i)) + '">' +
       body + '<div class="answer-row"><input class="in" placeholder="اكتب الإجابة" autocomplete="off">' +
       '<button class="btn btn-sm btn-ghost" data-act="check">تحقق</button></div></div>';
   }
@@ -37,6 +38,7 @@
     fc.innerHTML = '<b>' + res.length + '</b> سؤالًا';
     more.style.display = res.length > shown ? '' : 'none';
     if (window.__bindQs) window.__bindQs(list);
+    if (window.PhotoAnswers) window.PhotoAnswers.attachAll(list);
   }
   [fu, fl, fk, ft].forEach(function(el){ el.addEventListener('input', function(){ shown = PAGE; paint(); }); });
   more.addEventListener('click', function(){ shown += PAGE; paint(); });

@@ -598,3 +598,42 @@ x-n{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric
   figcaption{flex-wrap:wrap;row-gap:4px}
   figcaption>span:not(.mono){flex:1 1 100%;order:1}
 }
+
+/* ============================================================
+   photo answers — essay questions can be answered with a photo
+   ============================================================ */
+.pa{margin-top:12px}
+.pa-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pa-btn{display:inline-flex;align-items:center;gap:7px;line-height:1.2}
+.pa-btn svg{width:15px;height:15px;flex:none;opacity:.85}
+.pa-busy{opacity:.55;pointer-events:none}
+.pa-total{font-family:var(--mono);font-size:.7rem;color:var(--faint);white-space:nowrap}
+.pa-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.pa-ph{margin:0;width:134px;max-width:100%;border:1px solid var(--line-2);border-radius:10px;
+  overflow:hidden;background:var(--ink-800)}
+.pa-ph img{display:block;width:100%;height:98px;object-fit:cover;cursor:zoom-in;background:var(--ink-700)}
+.pa-cap{padding:6px 8px 7px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.pa-size{font-family:var(--mono);font-size:.66rem;color:var(--dim);letter-spacing:.02em}
+.pa-acts{display:flex;flex-wrap:wrap;gap:5px}
+.pa-acts button{font-family:var(--display);font-weight:700;font-size:.68rem;padding:4px 7px;border-radius:7px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.02);color:var(--text);cursor:pointer;
+  transition:border-color .15s ease,color .15s ease}
+.pa-acts button:hover{border-color:var(--line-3)}
+.pa-acts button[data-pa="delete"]:hover{border-color:rgba(255,84,112,.55);color:var(--bad)}
+.pa-note{margin:8px 0 0;font-size:.78rem;line-height:1.7;color:var(--dim)}
+.pa-viewer{position:fixed;inset:0;z-index:80;background:rgba(4,9,15,.94);display:flex;
+  align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.pa-viewer img{max-width:100%;max-height:88vh;border-radius:8px;box-shadow:0 24px 60px -20px #000}
+.pa-viewer-x{position:absolute;top:14px;inset-inline-end:16px;font-family:var(--display);font-weight:700;
+  font-size:.82rem;color:var(--text);border:1px solid var(--line-2);border-radius:8px;padding:6px 12px;
+  background:rgba(255,255,255,.04)}
+@media (max-width:360px){
+  .pa-ph{width:124px}
+  .pa-ph img{height:90px}
+  .pa-btn{font-size:.8rem;padding:7px 11px}
+}
+.pa-model{margin-top:10px;padding:9px 12px;border:1px solid var(--line-2);border-radius:10px;
+  background:rgba(255,255,255,.025);display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;font-size:.9rem}
+.pa-model-h{font-family:var(--display);font-weight:700;font-size:.72rem;color:var(--accent);letter-spacing:.03em}
+.pa-model-w{display:block;width:100%;color:var(--dim);font-size:.83rem;line-height:1.85}
+.pa-model-hint{margin:8px 0 0;font-size:.8rem;line-height:1.8;color:var(--dim)}
